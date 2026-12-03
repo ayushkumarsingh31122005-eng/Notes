@@ -629,7 +629,7 @@ public class selfPractice {
       number = sc.nextInt();
       
       boolean isPrime = true; 
-      if (number >1){
+      if (number <=1){
         isPrime = false;
 
       }else{
