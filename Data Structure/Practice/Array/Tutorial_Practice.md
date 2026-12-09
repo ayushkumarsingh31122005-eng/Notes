@@ -256,3 +256,5 @@ public  class Array_Practice {
 }
  ```
 
+# HOme work Questions 
+## Q1.
