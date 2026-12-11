@@ -256,5 +256,138 @@ public  class Array_Practice {
 }
  ```
 
-# HOme work Questions 
-## Q1.
+# SORTING 
+## 1. Bubble- Sort
+[View ChatGPT Link](https://chatgpt.com/s/w_6b1b8407319081919e85a6af28953a33)
+```
+// Implementing Prefix sum 
+public class Array_Practice {
+
+    public  static  void bubble_Sort(int arr[]){
+      for(int turn = 0 ;turn<arr.length-1;turn++){
+          for(int j = 0 ; j<arr.length-1-turn;j++){
+            if(arr[j]>arr[j+1]){
+               arr[j]= arr[j]^arr[j+1];
+               arr[j+1]=arr[j]^arr[j+1];
+               arr[j] = arr[j]^arr[j+1];
+            }
+          }
+      }
+    }
+
+    public  static  void print_sorted_Arr(int arr[]){
+      for(int i = 0 ;i<arr.length; i++){
+        System.out.print(arr[i]+" ");
+      }
+      System.out.println();
+    }
+    public  static  void main(String...args){
+      int arr[] = {2,1,3,5,4};
+      bubble_Sort(arr);
+      print_sorted_Arr(arr);
+    }
+}
+```
+## IF i have been given  sorted array with Bubble sort 
+```
+// Implementing Prefix sum 
+public class Array_Practice {
+
+    public  static  void bubble_Sort(int arr[]){
+      for(int turn = 0 ;turn<arr.length-1;turn++){
+            boolean swapped = false; 
+          for(int j = 0 ; j<arr.length-1-turn;j++){
+            if(arr[j]>arr[j+1]){
+               arr[j]= arr[j]^arr[j+1];
+               arr[j+1]=arr[j]^arr[j+1];
+               arr[j] = arr[j]^arr[j+1];
+               swapped = true;
+            }
+          }
+          if(swapped == false){
+            System.out.println("THe array is alwready sorted ");
+
+          }
+          break;
+      }
+    }
+
+    public  static  void print_sorted_Arr(int arr[]){
+      for(int i = 0 ;i<arr.length; i++){
+        System.out.print(arr[i]+" ");
+      }
+      System.out.println();
+    }
+    public  static  void main(String...args){
+      int arr[] = {1,2,3,4,5};
+      bubble_Sort(arr);
+      print_sorted_Arr(arr);
+    }
+}
+```
+* it's best case time complexity : O(n);
+## 2. Selection SOrt 
+```
+ public  static  void selection_Sort(int arr[]){
+      for(int i = 0 ; i<arr.length-1;i++){
+        int min_pos = i;
+
+        for(int j = i+1;j<arr.length;j++){
+            if(arr[min_pos]>arr[j]){
+              min_pos = j;
+            }
+        }
+        // swap  USing XOR OPeration
+        // We can also sort using third temp var.
+        if(min_pos !=i){
+        
+          arr[min_pos] = arr[min_pos]^arr[i];
+          arr[i] = arr[min_pos]^arr[i];
+          arr[min_pos]= arr[min_pos]^arr[i];
+        }
+      }
+    }
+```
+## 3. Insertion Sroting
+
+```
+ 
+    public  static  void insertion_Sort(int arr[]){
+      for(int i =1; i<arr.length; i++){
+        int cur = arr[i]; 
+        int prev = i-1; 
+        // FInding out currect position to insert
+        while (prev>=0 && arr[prev]>cur) {
+          arr[prev+1]=arr[prev];
+          prev--;
+        }
+        //Insert 
+        arr[prev+1]=cur;
+      }
+    }
+```
+## 4. Counting sort 
+```
+public  static  void counting_sort(int arr[]){
+      int largest = Integer.MIN_VALUE;
+      // For finding largest in array 
+      for(int i=0;i<arr.length;i++){
+        largest = Math.max(largest,arr[i]);
+      }
+      // creating counting arr 
+      int count[] = new  int [largest+1]; // Here largest+1 is because we want to add 0 also 
+      for(int i = 0 ; i<arr.length; i++){
+        count[arr[i]]++;
+      }
+
+      // sorting 
+       int j = 0 ; 
+       for(int i = 0 ; i<count.length; i++){
+        while (count[i]>0){
+          arr[j]=i;
+          j++;
+          count[i]--;
+        }
+       }
+    }
+```
