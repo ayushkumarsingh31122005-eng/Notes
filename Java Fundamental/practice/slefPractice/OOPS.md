@@ -508,3 +508,140 @@ public class Interface {
    }
 }
 ```
+# Q12 Problem Statement: Design a ComplexNumber class with real and imaginary parts. Use a constructor to initialize them, and create a method that accepts another ComplexNumber object to add them together.
+```
+class complexNumber{
+  private  double real;
+  private  double imaginery;
+
+  // constructor
+   public  complexNumber(double real, double imaginery){
+      this.real = real;
+      this.imaginery = imaginery;
+  }
+  // 
+  public  complexNumber add(complexNumber ohters){
+    double newReal = this.real+ohters.real;
+    double newImaginery = this.imaginery+ohters.imaginery;
+
+    return  new complexNumber(newReal, newImaginery);
+  }
+  public  void disp(){
+    System.out.println((int)real+" + "+(int)imaginery+"i");
+  }
+}
+
+public class rev1 {
+
+  public  static  void main(String args[]){
+    complexNumber c = new complexNumber(5,10);
+    complexNumber c2 = new complexNumber(2,3);
+    complexNumber sum = c.add(c2);
+    System.out.print("Sum ");
+    sum.disp();
+
+  }
+}
+```
+# Q13. Problem Statement: Create a Smartphone class. Use the this keyword to return the current object instance from your setter methods, allowing you to chain calls like myPhone.setBrand("X").setRAM(8);
+```
+class SmartPhone{
+  private  String brand; 
+  private  int ram ; 
+  private  int storage; 
+
+  public  SmartPhone setBrand(String brand){
+    this.brand = brand; 
+    return  this ;
+  }
+
+  public  SmartPhone setRam(int ram){
+    this.ram = ram;
+    return  this;
+  }
+  
+  public  SmartPhone setStorage(int storage){
+    this.storage = storage;
+    return  this;
+  }
+
+  public void disp(){
+    System.out.println("Brand Name : "+this.brand+"\n Ram : "+this.ram+"\n Storage : "+this.storage);
+  }
+}
+
+public class rev1 {
+
+  public static  void main(String ... args){
+    SmartPhone newphone = new SmartPhone();
+    newphone.setBrand("Samsung ");
+    newphone.setRam(16);
+    newphone.setStorage(256);
+    newphone.disp();
+  }
+}
+```
+# Problem Statement: Create a Flight class where the constructor automatically generates a unique, sequential tracking ID string for every flight instance created.
+```
+class Flight{
+   private  static int count = 0 ; 
+   private String trackingId;
+
+   public  Flight(){
+    count++;
+    this.trackingId = "FL-"+count;
+   }
+
+   public String getTrackingId(){
+    return  trackingId;
+   }
+}
+
+public class Main{
+   public  static  void  main(String ... args){
+      Flight f1 = new Flight();
+      Flight f2 = new Flight();
+      Flight f3 = new Flight();
+
+      System.out.println("Tracking ID : "+f1.getTrackingId());
+      System.out.println("Tracking ID : "+f2.getTrackingId());
+      System.out.println("Tracking ID : "+f3.getTrackingId());
+   }
+}
+```
+# Q15 Create a base class Vehicle with attributes brand and year. Create a subclass Bike that adds a handlebarType attribute. Use super() to initialize the parent attributes.
+```
+class Vehicle {
+     String brand;
+   long year;
+
+
+   // Consturctor 
+   public  Vehicle(String brand,long year){
+       this.brand = brand;
+       this.year = year;
+   }
+   // 
+}
+
+class bike extends  Vehicle{
+   public bike(String brand , long year){
+      super(brand, year);
+   }
+
+   public  void disp(){
+      System.out.println("Brand : "+brand+"\n Year : "+year);
+   }
+}
+
+/**
+ * Main
+ */
+public class Main {
+
+   public  static void main(String...args){
+      bike b = new bike("Honda ", 2023);
+      b.disp();
+   }
+}
+```
