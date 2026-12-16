@@ -105,3 +105,123 @@ public  class intro {
   }
 }
 ```
+# Implementing Comparable Interface 
+```
+// public package java_Abdul_Abir.Generic;
+
+import  java.util.*;
+
+
+class Point implements  Comparable{
+  int x ; 
+  int y; 
+
+  // Constructor for the attributes 
+  public  Point(int x , int y){
+    this.x = x;
+    this.y = y;
+  }
+
+  public  String toString(){
+    return  "x : "+this.x+" , y : "+this.y;
+  }
+   // Writing Comparable 
+  public  int compareTo(Object o){
+    Point p = (Point)o;
+    if(this.x<p.x){
+      return  -1;
+    }else if(this.x>p.x){
+      return 1;
+    }else{
+      if(this.y<p.y){
+        return -1;
+      }else if(this.y>p.y){
+        return 1;
+      }else{
+        return 0;
+      }
+    }
+  }
+}
+class intro {
+
+  public static void main(String...args){
+    TreeSet<Point> ts = new TreeSet<>();
+    ts.add(new  Point(1,1));
+    ts.add(new Point(2, 4));
+    ts.add(new Point(3, 3));
+
+    System.out.println(ts);
+  }
+}
+```
+# Implementing Tree Map
+```
+import java.util.Map.*;
+import  java.util.*;
+
+
+class intro {
+
+  public static void main(String...args){
+    TreeMap<Integer,String> tm = new TreeMap<>(Map.of(0,"A",1,"B",2,"C",3,"D"));
+    tm.put(4,"E");
+    tm.put(5, "F");
+
+    Entry<Integer,String> e = tm.firstEntry();
+    System.out.println(e.getKey()+" "+e.getValue());
+    System.out.println(tm);
+    System.out.println(tm.get(3));
+  }
+  
+}
+```
+# Implementing "Hash Map"
+```
+import java.util.Map.*;
+import  java.util.*;
+
+
+class intro {
+
+  public static void main(String...args){
+    HashMap<Integer,String> tm = new HashMap<>(Map.of(0,"A",1,"B",2,"C",3,"D"));
+    tm.put(4,"E");
+    tm.put(5, "F");
+
+    tm.get(3);
+  }
+  
+}
+```
+# Implementing LinkedHashMap
+```
+import  java.util.*;
+
+
+
+class intro {
+ public static void main(String ... args){
+  LinkedHashMap<Integer,String> lhm = new LinkedHashMap<>(5,.75f,true){
+
+    // removing Least Accessed 
+    protected boolean removeEldestEntry(Map.Entry e){
+      return  size()>5;
+    }
+  };
+
+  lhm.put(1,"A");
+  lhm.put(2,"b");
+  lhm.put(3,"c");
+  lhm.put(4,"d");
+  lhm.put(5,"e");
+  lhm.put(6,"f");
+  String s = lhm.get(2);
+  s = lhm.get(5);
+  s = lhm.get(1);
+  lhm.put(6,"F");
+  lhm.forEach((k,v)->System.out.println(k+" "+v));
+ }
+  
+}
+```
