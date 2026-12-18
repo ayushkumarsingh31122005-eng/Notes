@@ -225,3 +225,135 @@ class intro {
   
 }
 ```
+# Implementing Hashtable (As non Generic)
+```
+import java.util.Enumeration;
+import java.util.Hashtable;
+
+public class intro {
+
+  public static void main(String ... args){
+    Hashtable ht = new Hashtable<>();
+    ht.put(1, "A");
+    ht.put(2, "A");
+    ht.put(3, "A");
+    ht.put(4, "A");
+    ht.put(5, "A");
+    
+    String str = (String)ht.get(3);
+    Enumeration e = ht.keys();
+    while (e.hasMoreElements()) {
+      System.out.println(e.nextElement());
+    }
+  }
+}
+```
+# Implementing Hashtable as Generic
+```
+import java.util.Enumeration;
+import java.util.Hashtable;
+
+public class intro {
+
+  public static void main(String ... args){
+    Hashtable<Integer , String> ht = new Hashtable<>();
+    ht.put(1, "A");
+    ht.put(2, "A");
+    ht.put(3, "A");
+    ht.put(4, "A");
+    ht.put(5, "A");
+    
+    ht.compute(2, (k,v)-> v+"z");
+    System.out.println(ht);
+  }
+}
+```
+# Implementing Properties Class and Storing the data into txt file
+```
+import java.io.FileOutputStream;
+import java.util.Enumeration;
+import java.util.Hashtable;
+import java.util.Properties;
+
+public class intro {
+
+  public static void main(String ... args)throws Exception{
+   Properties p = new Properties();
+   p.setProperty("Brand", "Dell");
+   p.setProperty("Processros", "i7");
+   p.setProperty("OS", "Windows10");
+   p.setProperty("Model", "Latitude");
+   p.store(new FileOutputStream("/c:/Learining/java_Abdul_Abir/First_java/IOStream/two.txt"), "Laptop");
+  }
+}
+```
+# mplementing Properties Class and Storing the data into xml file
+```
+import java.io.FileOutputStream;
+import java.util.Enumeration;
+import java.util.Hashtable;
+import java.util.Properties;
+
+public class intro {
+
+  public static void main(String ... args)throws Exception{
+   Properties p = new Properties();
+   p.setProperty("Brand", "Dell");
+   p.setProperty("Processros", "i7");
+   p.setProperty("OS", "Windows10");
+   p.setProperty("Model", "Latitude");
+   p.store(new FileOutputStream("/c:/Learining/java_Abdul_Abir/First_java/IOStream/MyData.xml"), "Laptop");
+  }
+}
+```
+* We cann also read all these properties in our java Program.
+---
+ # Implementing some Arrays class methods 
+ ```
+ import java.util.Arrays;
+
+public  class intro {
+
+  public static  void main(String...args){
+    int arr1 []  = {1,2,3,4,5,6,7};
+    int arr2 []  = {1,2,3,4,5,6,7};
+
+    // Making the copy of one array 
+    int c [] = Arrays.copyOf(arr2, 5);
+    // Filling the array c with a single el
+    // Arrays.fill(c, 10);
+    Arrays.sort(c);
+    System.out.println(Arrays.binarySearch(c, 3)); // Returns the index of the target el.
+    
+  }
+}
+ ```
+ # Definingi our own Comparator class and using this in sorting 
+ ```
+ import java.util.Arrays;
+import java.util.Comparator;
+
+class My implements  Comparator<Integer>{
+  public int compare(Integer i1,Integer i2){
+    if(i1<i2){
+      return 1;
+    }
+    if(i1>i2){
+      return  -1;
+    }
+    return  0;
+  }
+}
+public  class intro {
+
+  public static  void main(String...args){
+    Integer a []  = {1,2,3,4,5,6,7};
+
+    Arrays.sort(a , new My());
+    for(Integer x:a)
+      System.out.println(x);
+  }
+}
+
+
+ ```
