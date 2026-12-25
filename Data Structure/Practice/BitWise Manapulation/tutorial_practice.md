@@ -77,3 +77,65 @@ public static int setIthBit(int n , int i ){
       return  (n&(n-1))==0;
    }
 ```
+# Count the Set Bits in a Number. 
+```
+package DSA;
+
+public class bit {
+  public static  int findSetCountOfOne(int n){
+    int count = 0; 
+    while (n>0) {
+      if((n&1)!=0){ // for checking LSB
+        count++;
+      }
+     n= n>>1;
+    }
+    return  count;
+  }
+
+  public static void main(String ... args){
+   System.out.println( findSetCountOfOne(16));
+  }
+}
+
+```
+
+# Fast Exponentiation 
+```
+package DSA;
+import  java.util.*;
+public class bit {
+  
+  public static  int fastExponentiation(int x  , int y){
+    int half;
+    int result=1; 
+    if(y==0) return  1;
+    if(y%2==0){
+      half =(int) Math.pow(x, y/2);
+      result = (int)Math.pow(half,2);
+    }else if(y%2==1){
+      half = (int )Math.pow(x,y/2);
+      result =(int) (x* Math.pow(half, 2));
+    }
+    return  result;
+  }
+
+
+  // Another method for fastExpo 
+  public  static  int fastExpo(int a, int n){
+    int ans  = 1; 
+    while(n>0){
+      if((n&1)!=0){ // checking LSB
+        ans = ans*a;
+      }
+      a = a*a; 
+      n = n>>1;
+    }
+    return  ans;
+  }
+  public  static void main(String...args){
+    System.out.println(fastExpo(3, 5));
+  }
+}
+
+```
