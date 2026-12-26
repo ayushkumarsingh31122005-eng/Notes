@@ -159,3 +159,67 @@ public class Recursion {
   }
 }
 ```
+# Apna College Recursion 
+
+## Problem 1. :- Print numbers from  n to 1 (Decreasing order );
+```
+ public  static void  problem1(int n){
+   if(n==1){
+    System.out.print(n);
+    return ;
+   }
+   System.out.print(n+" ");
+   problem1(n-1);
+   
+  }
+```
+## Problem 2: - Print numbers 1 to n(Increasing order );
+```
+ public  static void  problem2(int n){
+   
+    if(n==1){
+      System.out.print(n+ " ");
+      return ;
+    }
+    problem2(n-1);
+   System.out.print(n+" ");
+   
+  }
+```
+## Calculate the sum of First n Natural Num 
+```
+public  static  int sumOfFirstNaturalNum(int n){
+    int sum = 0 ; 
+    if(n==1){
+      return 1;
+    }
+     sum = n+ sumOfFirstNaturalNum(n-1);
+     return  sum;
+  }
+```
+## Calculate the n^th term of Fabonacci  series;
+```
+ublic  static  void fibonacciNormal(int n){
+    int firstTerm = 0 ;
+     int secondTerm = 1;
+     int nextTerm; 
+     for(int i = 0; i<=n; i++){
+       
+       System.out.print(firstTerm +" ");
+       nextTerm  = firstTerm+secondTerm;
+        firstTerm = secondTerm;
+        secondTerm = nextTerm;
+
+     }
+  }
+ 
+  public  static  long fib(int n){
+    if(n== 0 || n == 1){
+      return  n;
+    }
+    long fnm1 = fib(n-1);
+    long fnm2 = fib(n-2);
+    long fn = fnm1+fnm2;
+    return  fn;
+  }
+```
