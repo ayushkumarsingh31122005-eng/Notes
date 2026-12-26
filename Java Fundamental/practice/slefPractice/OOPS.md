@@ -645,3 +645,520 @@ public class Main {
    }
 }
 ```
+# Q 2. Employee Types and Inheritance
+ ## Create a base class Employee containing employee ID, name, and base salary. Derive Developer and Manager from it. Each subclass should add one relevant field and override a method that calculates monthly pay. Use constructors and super to initialize inherited state. Store objects of both subclasses in an Employee[] and print their details and calculated pay.
+
+
+ 
+```
+
+
+abstract class Employee{
+  private  String empId;
+   private String  name ; 
+  
+   public Employee(String empId,String name){
+    this.empId = empId;
+    this.name = name;
+   }
+   public String getId(){return empId;}
+   public  String getName(){return  name;}
+  abstract public double calculateMonthlySalary();
+}
+
+class fullTimeEmp extends  Employee{
+
+  private  double monthlySalary;
+  public fullTimeEmp(String empId,String name,double monthlySalary){
+    super(empId, name);
+    this.monthlySalary = monthlySalary;
+  }
+  @Override 
+    public double calculateMonthlySalary(){
+      return  monthlySalary;
+  }
+}
+
+class partTimeEmp extends  Employee{
+  private  int hours;
+  private double hourlySalary;
+
+  public partTimeEmp(String empId,String name , int hours, double hourlySalary){
+    super(empId, name);
+    this.hourlySalary = hourlySalary;
+    this.hours = hours;
+  }
+
+  @Override 
+  public  double calculateMonthlySalary(){
+    return  hourlySalary*hours;
+  }
+}
+
+public class oops {
+  public static void main(String[] args) {
+    Employee[] employees = {
+      new fullTimeEmp("A01", "Ayush", 10101011110.0),
+      new partTimeEmp("A02", "Bob", 05, 200),
+      new fullTimeEmp("A03", "Steve", 10000000.0)
+    };
+
+    for(Employee employee: employees){
+      System.out.println("Emp-Id :"+employee.getId());
+      System.out.println("Emp Nmae : "+employee.getName());
+      System.out.println("Monthly Salary : "+employee.calculateMonthlySalary());
+      System.out.println();
+    }
+  }
+}
+```
+# 3. Shape Calculator Using Abstraction
+##  Design an abstract class Shape with a constructor for a color field, an abstract method area(), and a concrete method that displays the color. Implement Circle and Rectangle as subclasses. Each subclass must provide its  own area calculation. Write a driver that stores different shapes in a Shape[] and displays each shape's color and  area.
+ 
+ ```
+ abstract class Shape{
+  private String color ; 
+
+   public  Shape(String color){
+    this.color = color;
+   }
+   public String getColor(){return  this.color;}
+   abstract public  double area();
+}
+
+class Circle extends  Shape{
+  float rad;
+  public Circle(String color,float rad){
+    super(color);
+    this.rad = rad;
+  }
+  @Override 
+  public double area(){
+    return  Math.PI*Math.pow(rad, 2);
+  }
+}
+
+class Rectangle extends Shape{
+   int l, b;
+   public  Rectangle(String color, int l , int b){
+    super(color);
+    this.l = l ;
+    this.b = b; 
+   }
+   @Override 
+   public  double area(){
+    return  l*b;
+   }
+}
+
+public class oops {
+
+  public static  void main(String ... args ){
+    Shape shape[] = {
+       new Circle("red", 5), 
+       new Rectangle("Yellow", 4, 2)
+    };
+
+    for(Shape shp: shape){
+      System.out.println(shp.getColor());
+      System.out.println(shp.area());
+      System.out.println();
+    }
+  }
+}
+ ```
+ 
+ # 4. Payment System Using Interfaces
+## Create an interface PaymentMethod with methods to pay an amount and print a transaction receipt. Implement it using UPIPayment and CardPayment. Each implementation should maintain its own payment-specific information privately. In the driver, use a PaymentMethod reference to process both payment types without writing separate processing logic for each class.
+
+
+
+```
+interface PaymentMethod{
+
+  abstract public double payAmount();
+  abstract public  String trasitionRecipt();
+}
+
+class UPIPayment implements  PaymentMethod{
+  double amount; 
+  String UpiNum;
+  public  UPIPayment(double amount,String UpiNum ){
+    this.amount = amount ; 
+    this.UpiNum = UpiNum; 
+  }
+@ Override 
+public  double payAmount(){
+  return amount;
+}
+@Override 
+public String trasitionRecipt(){
+ return  payAmount()+" Has Been Paid Using UPI :"+ UpiNum;
+}
+
+}
+
+class CardPayment implements  PaymentMethod{
+  double amount ; 
+  long cardNum ; 
+  public CardPayment(double amount, long cardNum){
+    this.amount = amount ; 
+    this.cardNum = cardNum;
+  }
+  @Override
+  public  double payAmount(){
+    return  amount;
+  }
+  @Override 
+  public String trasitionRecipt(){
+    return  payAmount()+" Has benn payed using Card Num : "+cardNum;
+  }
+}
+
+public class oops {
+
+  public static  void main(String ... args){
+    PaymentMethod paymenttype[] = {
+      new CardPayment(50000.25, 123456789),
+      new  UPIPayment(52588.52, "9155858@ybl")
+    };
+    for(PaymentMethod met:paymenttype){
+      System.out.println(met.trasitionRecipt());
+      System.out.println();
+    }
+  }
+}
+```
+# 5. Smart Device: Multiple Interfaces
+ ## Create two interfaces: Camera with a method to take a photo, and MusicPlayer with methods to play and stop music. Create a SmartPhone class that implements both interfaces. Add private fields for the phone model and current volume, with public methods to update volume safely. Demonstrate all interface methods through a SmartPhone object.
+ 
+
+```
+interface Camer{
+ default void takePhoto(){
+   System.out.println("Capturing Photo");
+  }
+}
+
+interface MusicPlayer{
+  default void playMusic(){
+    System.out.println("Music is Played !");
+  }
+  default void stopMusic(){
+    System.out.println("Music is Stoped !");
+  }
+}
+
+class SmartPhone implements  Camer,MusicPlayer{
+private  long phoneModel; 
+private  int volume; 
+
+public void setVolume(int vol){
+  this.volume = vol;
+  System.out.println("Volume set to " +this.volume);
+}
+
+}
+
+public class oops {
+
+  public static  void main(String ... args){
+    SmartPhone smp = new SmartPhone();
+    smp.takePhoto();
+    smp.playMusic();
+    smp.stopMusic();
+    smp.setVolume(50);
+  }
+}
+```
+# 6. Library Members and Overloaded Methods
+## Create a LibraryMember class with private member details and a constructor. Add overloaded methods named borrowBook: one accepts a book title, while another accepts a book title and number of days. Create a StudentMember subclass that overrides a method for calculating the maximum borrowing period. Demonstrate both overloading and overriding in the driver program.
+
+
+
+```
+class LibraryMember {
+  private String id;
+  private  String name; 
+  
+
+  public  LibraryMember(String id, String name ){
+    this.id = id ; 
+    this.name  =  name ; 
+  }
+ public String getId(){return  id;}
+ public String getNmae(){return  name;}
+
+  public void  borrowBook(String BookTitle){
+  System.out.println(name + " Borrowed : "+BookTitle);
+  }
+  public  void borrowBook(String BookTitle, int days){
+    System.out.println(name +"Borrowed : "+BookTitle +days+"days");
+  }
+
+  public int getMaxBorrowDays(){
+    return  14;
+  }
+}
+
+class StudentMember extends LibraryMember{
+ StudentMember(String  id,String name){
+  super(name, name);
+ }
+ @Override 
+ public  int getMaxBorrowDays(){
+  return  7;
+ }
+}
+
+public class oops {
+
+  public static void main(String[] args) {
+    
+    LibraryMember m1 = new LibraryMember("A01", "Rahul");
+    StudentMember s1  = new StudentMember("A02", "Ayush");
+      m1.borrowBook("Clean Code");
+        
+ m1.borrowBook("Effective Java", 10);
+
+        s1.borrowBook("Head First Java");
+        
+ s1.borrowBook("DSA", 14);
+
+        System.out.println("Rahul max days: " + m1.getMaxBorrowDays());
+        System.out.println("Asha max days: " + s1.getMaxBorrowDays());
+  }
+}
+```
+# . Notification Service (IMPORTANT)
+
+## Create an interface Notifier with a method sendNotification. Implement it in EmailNotifier and SMSNotifier. Create a User class that stores its contact details privately and receives a Notifier through a constructor. The User should send a notification without depending on the concrete notifier class. Test the User with both implementations.
+
+
+```
+interface Notifier {
+  void setNotification(String message, String contact);
+}
+
+class EmailNotifier implements  Notifier{
+  @Override
+  public  void setNotification(String message, String contact){
+    System.out.println("Sending  Email to "+contact +": "+message);
+  }
+}
+
+class SMSNotifier implements  Notifier{
+ @Override
+  public void setNotification(String messege , String contact){
+    System.out.println("Sending SMS to "+contact +" : "+messege);
+  }
+}
+
+class User{
+  private  String name;
+  private  String contactDetail; 
+  private  Notifier notifier;
+  
+   public  User(String name, String contactDetail, Notifier notifier){
+    this.name  = name ; 
+    this.contactDetail = contactDetail ; 
+    this.notifier = notifier;
+   }
+
+   public  void notifyUser(String message){
+    System.out.println("Alerting "+this.name+"...");
+    this.notifier.setNotification(message, this.contactDetail);
+   }
+}
+
+public class oops {
+
+  public  static  void main(String ... args){
+    Notifier emailservice = new EmailNotifier();
+    Notifier smsService = new SMSNotifier();
+
+    User u1 = new User("Ayush", "+1547825", smsService);
+    u1.notifyUser("your Order has Shiped");
+    System.out.println();
+    User u2 = new User("Prince", "ayush@9879gmail.com", emailservice);
+    u2.notifyUser("Order delivered !");
+  }
+}
+```
+# 8. Vehicle Rental Design
+## Create an abstract class Vehicle with common private fields, a constructor, a concrete method to display vehicle information, and an abstract method to calculate rental cost. Derive Car and Bike, each with its own pricing rule. Add an interface Insurable with a method to calculate insurance, and implement it only in the vehicle type(s) that support insurance. Demonstrate the design using superclass and interface references.
+
+```
+abstract class Vehicle{
+  private  String color ; 
+  private  int wheel ; 
+
+  public  Vehicle(String color , int wheel){
+    this.color = color; 
+    this.wheel = wheel;
+  }
+
+  public  String  getCololr(){
+    return color;
+  }
+  public  int getWheel(){
+    return  wheel;
+  }
+
+  public  abstract double calculateRent();
+  public  String toString(){
+    return  " Color : "+color+"\n Wheels : "+wheel;
+  }
+}
+
+class Car extends Vehicle implements  Insurable{
+ int hours; 
+ int perHourCost;
+
+ public Car(String color ,int wheel , int hours , int perHourCost){
+  super(color, wheel);
+  this.hours = hours; 
+  this.perHourCost  =perHourCost; 
+ }
+
+ @Override 
+ public  double calculateRent(){
+  return  hours*perHourCost;
+ }
+ @Override 
+ public  double calculateInsurance(){
+  return 10000;
+ }
+}
+
+class Bike extends Vehicle implements  Insurable{
+ int hours; 
+ int perHourCost;
+
+ public Bike(String color ,int wheel , int hours , int perHourCost){
+  super(color, wheel);
+  this.hours = hours; 
+  this.perHourCost  =perHourCost; 
+ }
+
+ @Override 
+ public  double calculateRent(){
+  return  hours*perHourCost;
+ }
+ @Override 
+ public double calculateInsurance(){
+  return 5000.2;
+ }
+}
+
+interface Insurable{
+  double calculateInsurance();
+}
+
+public class oops{
+  public  static  void main(String args[]){
+    Vehicle B = new Bike("Fantom Black", 02, 5, 0500);
+    Vehicle c = new Car("red", 4, 7, 800);
+   Insurable bikeInsurance = (Insurable)B;
+   Insurable carInsurable = (Insurable)c;
+  }
+}
+```
+# 9. Online Course Platform
+## Create a base class Course with private course ID, title, and fee. Derive RecordedCourse and LiveCourse. Override a method to calculate the final fee; for example, a live course may include a session charge. Add an interface CertificateEligible with a method to issue a certificate, and implement it in the appropriate subclass. Use a collection or array of Course references to display course details and fees.
+
+```
+class Course{
+  private  String courseId,title;
+    double fee; 
+   
+  public  Course(String courseId , String title ){
+    this.courseId  = courseId; 
+    this.title = title ; 
+     
+  }
+
+  public  String getCourseId(){
+    return  this.courseId;
+  }
+  public  String getTitle(){
+    return  this.title;
+  }
+  public  double getfee(){
+    return  this.fee;
+  }
+
+ 
+  public double calculateFee(){
+     return  fee;
+  }
+}
+
+class RecordedCourse extends  Course implements  CertificateEligible{
+  int lecture ; 
+  double charge ; 
+  public  RecordedCourse(String courseId, String title,  int lecture, double charge ){
+    super(courseId, title);
+    this.lecture = lecture;
+    this.charge = charge ; 
+    
+  }
+  @Override 
+  public  double calculateFee(){
+    
+    return  fee =  lecture *charge;
+  }
+  @Override 
+  public boolean isEligible(){
+    return  true;
+  }
+}
+
+class LiveCourse extends  Course implements  CertificateEligible{
+  int session ; 
+  double charge ; 
+  public  LiveCourse(String courseId, String title,  int session, double charge){
+    super(courseId, title);
+    this.session = session;
+    this.charge = charge;
+  }
+  @Override 
+  public  double calculateFee(){
+    return fee =  session *charge;
+  }
+  @Override 
+  public  boolean isEligible(){
+    return  true;
+  }
+}
+
+interface CertificateEligible {
+   boolean isEligible();
+}
+
+
+public class oops {
+
+  public  static  void main(String ... args){
+    
+   
+
+   Course c[] = {
+    new  LiveCourse("A01", "Mental Maths", 4, 500),
+     new RecordedCourse("A02", "Science", 11, 50)
+   };
+
+    for(Course C:c){
+
+      System.out.println("COurse : "+C.getTitle());
+      System.out.println("Fee : "+C.calculateFee());
+      CertificateEligible certificate = (CertificateEligible)C;
+      System.out.println("Eligible for Certification : "+certificate.isEligible());
+      System.out.println();
+      
+    }
+  }
+}
+```
+
+
