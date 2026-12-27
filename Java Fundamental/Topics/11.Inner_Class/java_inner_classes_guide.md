@@ -60,6 +60,10 @@ class Car {
             System.out.println("Starting the engine of the " + carName);
         }
     }
+    //for accessing the method of the Inner member class through the object of outer calss , then we have to return the object of the inner member class first 
+    Engine getEngine(){
+        return  new Engine();
+    }
 }
 
 public class Main {
@@ -71,6 +75,9 @@ public class Main {
         Car.Engine myEngine = myCar.new Engine();
         
         myEngine.startEngine(); // Output: Starting the engine of the Mustang
+
+        // accessing the method of inner member class through the object of the outer class
+        myCar.getEngine().startEngine();
     }
 }
 ```
@@ -105,20 +112,24 @@ public class Main {
 Sometimes, you only need a class for a few lines of code inside a specific method. You can write a class *inside* a method!
 
 ```java
-class Bank {
-    void processPayment() {
-        
-        // A class hidden inside a method!
-        class PaymentValidator {
-            void check() {
-                System.out.println("Payment is valid.");
-            }
-        }
-
-        // We must use it right here inside the method
-        PaymentValidator validator = new PaymentValidator();
-        validator.check();
+class Computer{
+  
+  void  startComputer(){
+    class Processor{
+      void process(){
+        System.out.println("Process is Running !");
+      }
     }
+    Processor myProcessor = new Processor();
+    myProcessor.process();
+  }
+
+}
+public class Main{
+     public static void main(String[] args) {
+      Computer myComputer = new Computer();
+      myComputer.startComputer();
+     }
 }
 ```
 
