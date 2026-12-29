@@ -212,7 +212,9 @@ ublic  static  void fibonacciNormal(int n){
 
      }
   }
- 
+ ```
+ # Finding the n^th Term of the Fabonacci :
+ ```
   public  static  long fib(int n){
     if(n== 0 || n == 1){
       return  n;
@@ -222,4 +224,49 @@ ublic  static  void fibonacciNormal(int n){
     long fn = fnm1+fnm2;
     return  fn;
   }
+```
+
+## Check weather the Arraya is sorted ?
+```
+ public static boolean isSorted(int arr[], int i){
+    if(i == arr.length-1){
+      return  true;
+    }
+    if(arr[i]>arr[i+1]){
+      return  false;
+    }
+    return  isSorted(arr, i+1);
+  }
+  
+```
+## Find the index of First Occurence of el in Array 
+```
+ public  static  int firstOccurence(int arr[],int x,int i){
+   
+    if(i==arr.length){
+      return -1;
+    }
+    if(arr[i]==x){
+      return  i;
+    }
+     
+   
+    return firstOccurence(arr,x, i+1);
+  }
+```
+
+## Find the index of Last Occurence of el in Array 
+```
+public  static  int LastOccurence(int arr[] , int key, int i){
+    if(i==arr.length){
+      return -1;
+    }
+    int isFound = LastOccurence(arr, key, i+1);
+
+    if(isFound ==-1 && arr[i]==key){
+      return i;
+    }
+    return isFound;
+  }
+
 ```
